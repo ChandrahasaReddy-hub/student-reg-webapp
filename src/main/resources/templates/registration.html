@@ -6,7 +6,7 @@
  <link href="css/rushi-style.css" rel="stylesheet" type="text/css"/>
 </head>
 <div class="header">
-    <span> Dev Technologies - Chandrahasa Reddy </span>
+    <span> Rushi Technologies - Chandrahasa Reddy </span>
 </div>
 <div class="container">
     <form th:action="@{/register}" th:object="${form}" method="post">
@@ -33,10 +33,13 @@
     </form>
 
     <div class="trainer-section">
-        
+        <div class="trainer-logos">
+            <img th:src="@{/images/logo.png}" alt="Rushi Logo" class="logo-img" />
+            <img th:src="@{/images/trainer.jpg}" alt="Trainer Photo" class="trainer-img" />
+        </div>
         <div class="trainer-info">
-            <p><strong>Trainer:</strong> <b>Mr. Chandrahasa Reddy</b><br />
-                <strong>Contact:</strong> <b>+91-1234567890</b><br />
+            <p><strong>Trainer:</strong> <b>Mr. Balaji  Reddy Lachhannagari</b><br />
+                <strong>Contact:</strong> <b>+91-9900012028</b><br />
                 <strong>Server IP:</strong> <span th:text="${serverIp}"></span><br />
                 <strong>Client IP:</strong> <span th:text="${clientIp}"></span>
             </p>
