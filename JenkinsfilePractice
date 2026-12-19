@@ -1,0 +1,29 @@
+node{
+
+    def mavenTool=tool name: 'Maven-3.9.10', type: 'maven'
+
+    stage('Git Pull'){
+        //Pull the latest changes of the code
+        git branch: 'main', changelog: false, credentialsId: 'Git-Cred', poll: false, url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
+    }
+
+    stage('Build'){
+        // compiling, unit testing
+        sh "${mavenTool}/bin/mvn clean package"
+    }
+
+    stage('Code Quality'){
+        //checking the code quality
+        withCredentials([string(credentialsId: 'Sonar-Token', variable: 'sonar')]) {
+            sh "${mavenTool}/bin/mvn clean verify -Dsonar.token=${sonar}"
+        }
+    }
+
+    stage('Upload to Nexus'){
+        sh "${mavenTool}/bin/mvn clean deploy"
+    }
+
+    stage('Deploy to container'){
+        deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'Tomcat-Cred', path: '', url: 'http://54.79.40.39:8080/')], contextPath: null, war: 'target/student-reg-webapp.war'
+    }
+}
