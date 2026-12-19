@@ -35,7 +35,7 @@ node{
         def buildStatus = currentBuild.result ?: 'SUCCESS'
 
         emailext body: '''Build Status: ${buildStatus}
-        ''', recipientProviders: [brokenBuildSuspects()], subject: """Jenkins Build: ${env.JOB_NAME} ${env.BUILD_NUMBER}""", to: 'chandraha.yemireddy@gmail.com'
+        ''', recipientProviders: [brokenBuildSuspects()], subject: """Jenkins Build: ${env.JOB_NAME} ${env.BUILD_NUMBER}""", to: 'chandrahasa.yemireddy@gmail.com'
 
     }
     
