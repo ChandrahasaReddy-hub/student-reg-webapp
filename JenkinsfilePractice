@@ -6,7 +6,7 @@ node{
 
     stage('Git Pull'){
         //Pull the latest changes of the code
-        git branch: 'main', changelog: false, credentialsId: 'Git-Cred', poll: false, url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
+        git branch: 'main', credentialsId: 'Git-Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
     }
 
     stage('Build'){
