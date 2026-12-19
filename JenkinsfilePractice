@@ -30,44 +30,12 @@ node{
             deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'Tomcat-Cred', path: '', url: 'http://54.79.40.39:8080/')], contextPath: null, war: 'target/student-reg-webapp.war'
         }
     }catch(error){
-        buildStatus = 'FAILURE'
         currentBuild.result = 'FAILURE'
     }finally{
-        def statusColor = (buildStatus == 'SUCCESS') ? '#28a745' : '#dc3545'
-
-        emailext(
-            to: 'chandrahasa.yemireddy@gmail.com',
-            subject: "[${buildStatus}] Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            mimeType: 'text/html',
-            attachLog: (buildStatus == 'FAILURE'),
-            body: """
-                <html>
-                <body style="font-family: Arial, sans-serif; color: #333;">
-                    <div style="border-left: 6px solid ${statusColor}; padding: 12px 16px; background-color: #f9f9f9;">
-                        <h2 style="margin: 0; color: ${statusColor};">Build Status: ${buildStatus}</h2>
-                        <p style="margin: 4px 0 0;">Job: <strong>${env.JOB_NAME}</strong> (#${env.BUILD_NUMBER})</p>
-                    </div>
-                    <table style="border-collapse: collapse; margin-top: 16px; width: 100%; max-width: 600px;">
-                        <tr>
-                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Branch</strong></td>
-                            <td style="padding: 8px; border: 1px solid #ddd;">main</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Build URL</strong></td>
-                            <td style="padding: 8px; border: 1px solid #ddd;"><a href="${env.BUILD_URL}">${env.BUILD_URL}</a></td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Console Output</strong></td>
-                            <td style="padding: 8px; border: 1px solid #ddd;"><a href="${env.BUILD_URL}console">View Logs</a></td>
-                        </tr>
-                    </table>
-                    <p style="font-size: 12px; color: #777; margin-top: 20px;">
-                        This is an automated notification from Jenkins.
-                    </p>
-                </body>
-                </html>
-            """
-        )
+        def buildStatus = currentBuild.result ?: 'SUCCESS'
+        emailext body: '''Build Status: ${buildStatus}
+        ''', recipientProviders: [brokenBuildSuspects()], subject: """Jenkins Build: ${env.JOB_NAME} ${env.BUILD_NUMBER}""", to: 'chandraha.yemireddy@gmail.com'
+        
     }
     
 
