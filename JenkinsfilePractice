@@ -30,16 +30,16 @@ node{
             deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'Tomcat-Cred', path: '', url: 'http://54.79.40.39:8080/')], contextPath: null, war: 'target/student-reg-webapp.war'
         }
     }catch(error){
-        buildStatus = 'FAILURE'
         currentBuild.result = 'FAILURE'
     }finally{
-        def statusColor = (buildStatus == 'SUCCESS') ? '#28a745' : '#dc3545'
+        def buildStatus = currentBuild.result ?: 'SUCCESS'
+        def statusColor = (buildStatus == 'SUCCESS') ? '#28a745' : (buildStatus == 'UNSTABLE' ? '#ffc107' : '#dc3545')
 
         emailext(
             to: 'chandrahasa.yemireddy@gmail.com',
             subject: "[${buildStatus}] Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
             mimeType: 'text/html',
-            attachLog: (buildStatus == 'FAILURE'),
+            attachLog: (buildStatus != 'SUCCESS'),
             body: """
                 <html>
                 <body style="font-family: Arial, sans-serif; color: #333;">
@@ -68,6 +68,7 @@ node{
                 </html>
             """
         )
+        
     }
     
 
