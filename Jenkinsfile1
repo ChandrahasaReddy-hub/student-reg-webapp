@@ -2,7 +2,7 @@ node{
 
     def mavenHome=tool name: 'Maven-3.9.10', type: 'maven'
     stage('Pull'){
-        git branch: 'main', credentialsId: 'Github_Cred', url: 'https://github.com/Rushi-Technologies/student-reg-webapp.git'
+        git branch: 'main', credentialsId: 'Github_Cred', url: 'https://github.com/ChandrahasaReddy-hub/student-reg-webapp.git'
     }
 
     stage('Build'){
