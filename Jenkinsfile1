@@ -1,0 +1,26 @@
+node{
+
+    def mavenHome=tool name: 'Maven-3.9.10', type: 'maven'
+    stage('Pull'){
+        git branch: 'main', credentialsId: 'Github_Cred', url: 'https://github.com/Rushi-Technologies/student-reg-webapp.git'
+    }
+
+    stage('Build'){
+        sh "${mavenHome}/bin/mvn clean package"
+    }
+
+    stage('Code Quality'){
+        withCredentials([string(credentialsId: 'SonarToken', variable: 'sonar')]) {
+            sh "${mavenHome}/bin/mvn clean verify -D sonar.token=${sonar}"
+        }
+    }
+
+    stage('Upload to Nexus'){
+        sh "${mavenHome}/bin/mvn clean deploy"
+    }
+
+    stage('Deploy'){
+        deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'TomcatCred', path: '', url: 'http://15.135.242.47:8080/')], contextPath: null, war: 'target/student-reg-webapp.war'
+
+    }
+}
